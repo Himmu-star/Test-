@@ -3,224 +3,363 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Business Website</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UdaanBase | Design Your Dream Home</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#172554;color:white;padding:22px;text-align:center}
-nav{background:#1e3a8a;padding:12px;text-align:center}
-nav button{background:white;color:#1e3a8a;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
-.container{max-width:1050px;margin:25px auto;padding:15px}
-.hero{text-align:center;background:white;padding:35px 15px;border-radius:12px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.card img{width:100%;height:170px;object-fit:cover}
-.card div{padding:15px}
-.price{color:#15803d;font-size:21px;font-weight:bold}
-#admin{display:none;background:white;padding:22px;border-radius:12px;margin-top:25px}
-input,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc;border-radius:6px}
-button{cursor:pointer}
-.action{background:#1d4ed8;color:white;border:0;padding:10px 15px;border-radius:6px;margin:4px}
-.delete{background:#dc2626}
-hr{border:0;border-top:1px solid #ddd;margin:20px 0}
-footer{text-align:center;padding:25px;background:#172554;color:white;margin-top:35px}
+body{margin:0;font-family:Arial,sans-serif;color:#172033;background:#f7f8fc}
+header{background:#101d36;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;cursor:default}
+.logo span{color:#f6ae36}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#102347,#245b83);color:white}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:650px;line-height:1.12}
+.hero p{line-height:1.8;max-width:580px;color:#dbeafe}
+.btn{border:0;padding:12px 19px;border-radius:7px;background:#f4a928;color:#172033;font-weight:bold;cursor:pointer;display:inline-block;text-decoration:none}
+section{padding:45px 7%}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{font-size:30px;margin-bottom:8px}
+.section-title p{color:#64748b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:-1px;background:white;padding:25px 7%}
+.stat{text-align:center}
+.stat b{font-size:25px;color:#1d4ed8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px #0000000d}
+.card img{width:100%;height:175px;object-fit:cover}
+.card-body{padding:17px}
+.card h3{margin:0 0 9px}
+.card p{color:#64748b;line-height:1.5}
+.price{font-size:22px;color:#15803d;font-weight:bold}
+.card button{width:100%}
+.about{background:#eaf1fa}
+.contact{text-align:center;background:#142747;color:white}
+footer{background:#0b1730;color:#cbd5e1;text-align:center;padding:24px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:6px;margin:7px 0 14px;font:inherit}
+textarea{min-height:75px}
+#login,#admin{display:none;position:fixed;inset:0;z-index:100;background:#071327ed;overflow:auto;padding:20px}
+.panel{max-width:700px;background:white;color:#172033;margin:35px auto;padding:25px;border-radius:12px}
+.panel h2{margin-top:0}
+.admin-row{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}
+.close{float:right;background:#dc2626;color:white;border:0;padding:8px 12px;border-radius:6px}
+.danger{background:#dc2626;color:white}
+.secondary{background:#e2e8f0;color:#172033}
+#toast{position:fixed;bottom:20px;right:20px;background:#142747;color:white;padding:14px;border-radius:8px;display:none;z-index:200}
+@media(max-width:600px){header{justify-content:center;text-align:center}.hero{padding:50px 7%}.stats{padding:22px 4%}.stat b{font-size:19px}nav{line-height:2.5}}
 </style>
 </head>
 <body>
 
 <header>
-<h1 id="siteTitle">My Business</h1>
-<p id="siteDesc">Welcome to our website</p>
+<div class="logo" id="secretLogo">Udaan<span>Base</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav>
-<button onclick="toggleAdmin()">⚙ Admin Panel</button>
-</nav>
-
-<div class="container">
-
-<section class="hero">
-<h2>Welcome to Our Website</h2>
-<p id="heroText">Explore our latest products and services.</p>
-</section>
-
-<div id="products" class="products"></div>
-
-<section id="admin">
-<h2>⚙ Website Admin Dashboard</h2>
-<p>Edit your website without changing the code.</p>
-
-<h3>Website Details</h3>
-<label>Website Name</label>
-<input id="titleInput" placeholder="Website name">
-
-<label>Website Description</label>
-<textarea id="descInput"></textarea>
-
-<label>Homepage Text</label>
-<input id="heroInput">
-
-<button class="action" onclick="saveDetails()">Save Website Details</button>
-
-<hr>
-
-<h3>Add New Product / Service</h3>
-<label>Product Name</label>
-<input id="nameInput" placeholder="Enter name">
-
-<label>Price (₹)</label>
-<input id="priceInput" type="number" placeholder="Enter price">
-
-<label>Description</label>
-<textarea id="detailInput" placeholder="Enter description"></textarea>
-
-<label>Product Image</label>
-<input id="imageInput" type="file" accept="image/*">
-
-<button class="action" onclick="addProduct()">+ Add Product</button>
-
-<hr>
-
-<h3>Manage Existing Products</h3>
-<div id="manageProducts"></div>
-
-</section>
+<div class="hero" id="home">
+<h1 id="heroTitle">Beautiful Homes Within Reach.</h1>
+<p id="heroDesc">Professional home planning, 2D floor plans, 3D elevations and structural design support. Build your dream with confidence.</p>
+<a href="#services" class="btn">Explore Services →</a>
 </div>
 
-<footer>© 2026 My Business | All Rights Reserved</footer>
+<div class="stats">
+<div class="stat"><b>2D</b><p>Floor Plans</p></div>
+<div class="stat"><b>3D</b><p>Home Elevations</p></div>
+<div class="stat"><b>Professional</b><p>Design Support</p></div>
+</div>
+
+<section id="services">
+<div class="section-title">
+<h2>Our Services</h2>
+<p>Explore our professional design solutions.</p>
+</div>
+<input id="search" placeholder="Search services..." oninput="render()">
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="about" id="about">
+<div class="section-title">
+<h2 id="aboutTitle">About UdaanBase</h2>
+<p id="aboutDesc">Making professional home design accessible to everyone. Strong Base. Limitless Foundation.</p>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Ready to Design Your Dream Home?</h2>
+<p>Contact our team for a customised design solution.</p>
+<a class="btn" id="whatsapp" href="https://wa.me/919999999999" target="_blank">Contact on WhatsApp</a>
+</section>
+
+<footer>© 2026 <span id="footerName">UdaanBase</span>. All Rights Reserved.</footer>
+
+<div id="login">
+<div class="panel" style="max-width:380px">
+<button class="close" onclick="closeLogin()">✕</button>
+<h2>Administrator Login</h2>
+<p>Authorised access only.</p>
+<form onsubmit="login(event)">
+<label>Admin Password</label>
+<input id="password" type="password" placeholder="Enter password" required>
+<button class="btn" style="width:100%">Unlock Admin Panel</button>
+</form>
+<p id="loginError" style="color:red"></p>
+</div>
+</div>
+
+<div id="admin">
+<div class="panel">
+<button class="close" onclick="closeAdmin()">✕ Close</button>
+<h2>⚙ Admin Dashboard</h2>
+<p>Manage your website content.</p>
+
+<h3>Homepage Settings</h3>
+<label>Website Name</label>
+<input id="editBrand">
+<label>Hero Heading</label>
+<input id="editTitle">
+<label>Hero Description</label>
+<textarea id="editDesc"></textarea>
+<label>About Heading</label>
+<input id="editAboutTitle">
+<label>About Description</label>
+<textarea id="editAboutDesc"></textarea>
+<label>WhatsApp Number (country code + number)</label>
+<input id="editPhone" placeholder="919876543210">
+<button class="btn" onclick="saveSettings()">Save Homepage</button>
+
+<hr>
+<h3>Add New Service</h3>
+<label>Service Name</label>
+<input id="newName">
+<label>Price (₹)</label>
+<input id="newPrice" type="number" min="0">
+<label>Description</label>
+<textarea id="newDesc"></textarea>
+<label>Image</label>
+<input id="newImage" type="file" accept="image/*">
+<button class="btn" onclick="addService()">+ Add Service</button>
+
+<hr>
+<h3>Manage Services</h3>
+<div id="manage"></div>
+
+<hr>
+<button class="btn danger" onclick="resetAll()">Reset Demo Data</button>
+</div>
+</div>
+
+<div id="toast"></div>
 
 <script>
-const defaultProducts = [
- {id:1,name:"Website Design",price:999,detail:"Professional website design service.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"},
- {id:2,name:"3D Home Design",price:1499,detail:"Creative home design and visualization.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"}
+// DEMO ONLY: This password is visible in the page source.
+// Use a secure server-side authentication system before publishing.
+const DEMO_PASSWORD="Himmu@2026";
+
+const initialServices=[
+{id:1,name:"Vastu 2D Floor Plan",price:2,desc:"Smart space planning and Vastu-based floor plans.",image:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700"},
+{id:2,name:"3D Front Elevation",price:4,desc:"Modern and attractive home exterior designs.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700"},
+{id:3,name:"Structural Design Support",price:5,desc:"Professional structural design assistance.",image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700"}
 ];
 
-let products = JSON.parse(localStorage.getItem("products")) || defaultProducts;
+let services=load("ub_services",initialServices);
+let settings=load("ub_settings",{
+brand:"UdaanBase",
+title:"Beautiful Homes Within Reach.",
+desc:"Professional home planning, 2D floor plans, 3D elevations and structural design support. Build your dream with confidence.",
+aboutTitle:"About UdaanBase",
+aboutDesc:"Making professional home design accessible to everyone. Strong Base. Limitless Foundation.",
+phone:"919999999999"
+});
 
-function save(){
- localStorage.setItem("products",JSON.stringify(products));
- render();
+function load(key,fallback){
+try{
+const x=localStorage.getItem(key);
+return x?JSON.parse(x):structuredClone(fallback);
+}catch(e){return structuredClone(fallback)}
+}
+
+function persist(){
+localStorage.setItem("ub_services",JSON.stringify(services));
+localStorage.setItem("ub_settings",JSON.stringify(settings));
+}
+
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"\'":"&#39;"
+}[c]));
 }
 
 function render(){
- document.getElementById("products").innerHTML=products.map(p=>`
- <div class="card">
- <img src="${p.image}" alt="${p.name}">
- <div>
- <h3>${escapeHTML(p.name)}</h3>
- <p>${escapeHTML(p.detail)}</p>
- <p class="price">₹${p.price}</p>
- </div>
- </div>`).join("");
+document.getElementById("cards").innerHTML=services.filter(s=>
+(s.name+" "+s.desc).toLowerCase().includes(document.getElementById("search").value.toLowerCase())
+).map(s=>`
+<article class="card">
+<img src="${safe(s.image)}" alt="${safe(s.name)}">
+<div class="card-body">
+<h3>${safe(s.name)}</h3>
+<p>${safe(s.desc)}</p>
+<div class="price">₹${s.price} <small>/ sq.ft.</small></div>
+<button class="btn" onclick="enquire('${encodeURIComponent(s.name)}')">Enquire Now</button>
+</div></article>`).join("")||"<p>No services found.</p>";
 
- document.getElementById("manageProducts").innerHTML=products.map(p=>`
- <div style="padding:12px;border:1px solid #ddd;margin:10px 0;border-radius:8px">
- <b>${escapeHTML(p.name)}</b> — ₹${p.price}
- <button class="action" onclick="editProduct(${p.id})">Edit</button>
- <button class="action delete" onclick="deleteProduct(${p.id})">Delete</button>
- </div>`).join("");
+document.getElementById("manage").innerHTML=services.map(s=>`
+<div class="admin-row">
+<b>${safe(s.name)}</b> — ₹${s.price}/sq.ft.
+<br><br>
+<button class="btn secondary" onclick="editService(${s.id})">Edit</button>
+<button class="btn danger" onclick="deleteService(${s.id})">Delete</button>
+</div>`).join("");
 }
 
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- })[c]);
+function showToast(message){
+const t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2200);
 }
 
-function toggleAdmin(){
- const a=document.getElementById("admin");
- a.style.display=a.style.display==="block"?"none":"block";
+function applySettings(){
+document.getElementById("secretLogo").innerHTML=safe(settings.brand).replace(/Base/i,"<span>Base</span>");
+document.getElementById("footerName").textContent=settings.brand;
+document.getElementById("heroTitle").textContent=settings.title;
+document.getElementById("heroDesc").textContent=settings.desc;
+document.getElementById("aboutTitle").textContent=settings.aboutTitle;
+document.getElementById("aboutDesc").textContent=settings.aboutDesc;
+document.getElementById("whatsapp").href="https://wa.me/"+settings.phone;
 }
 
-function saveDetails(){
- document.getElementById("siteTitle").textContent=document.getElementById("titleInput").value;
- document.getElementById("siteDesc").textContent=document.getElementById("descInput").value;
- document.getElementById("heroText").textContent=document.getElementById("heroInput").value;
-
- localStorage.setItem("details",JSON.stringify({
- title:document.getElementById("titleInput").value,
- desc:document.getElementById("descInput").value,
- hero:document.getElementById("heroInput").value
- }));
- alert("Website details saved!");
+function enquire(name){
+const message="Hello, I am interested in "+decodeURIComponent(name)+". Please share details.";
+window.open("https://wa.me/"+settings.phone+"?text="+encodeURIComponent(message),"_blank");
 }
 
-async function addProduct(){
- const name=document.getElementById("nameInput").value.trim();
- const price=document.getElementById("priceInput").value;
- const detail=document.getElementById("detailInput").value.trim();
- const file=document.getElementById("imageInput").files[0];
+// Secret access: Ctrl + Shift + A
+document.addEventListener("keydown",e=>{
+if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){
+e.preventDefault();openLogin();
+}
+});
 
- if(!name||price===""||!file){
- alert("Name, price and image are required!");
- return;
- }
+// Mobile secret access: tap logo five times
+let taps=0,tapTimer;
+document.getElementById("secretLogo").addEventListener("click",()=>{
+taps++;
+clearTimeout(tapTimer);
+if(taps>=5){taps=0;openLogin()}
+else tapTimer=setTimeout(()=>taps=0,1800);
+});
 
- if(!file.type.startsWith("image/")){
- alert("Please select an image file!");
- return;
- }
-
- if(file.size>1024*1024){
- alert("Please select an image under 1 MB for this demo.");
- return;
- }
-
- const image=await new Promise((resolve,reject)=>{
- const reader=new FileReader();
- reader.onload=()=>resolve(reader.result);
- reader.onerror=reject;
- reader.readAsDataURL(file);
- });
-
- products.push({
- id:Date.now(),name,price:Number(price),detail,image
- });
-
- save();
- document.getElementById("nameInput").value="";
- document.getElementById("priceInput").value="";
- document.getElementById("detailInput").value="";
- document.getElementById("imageInput").value="";
- alert("Product added successfully!");
+function openLogin(){
+document.getElementById("login").style.display="block";
+document.getElementById("password").value="";
+document.getElementById("loginError").textContent="";
 }
 
-function editProduct(id){
- const p=products.find(x=>x.id===id);
- const name=prompt("Product name:",p.name);
- if(name===null)return;
- const price=prompt("Price:",p.price);
- if(price===null)return;
- const detail=prompt("Description:",p.detail);
- if(detail===null)return;
- if(!name.trim()||price.trim()===""||!Number.isFinite(Number(price))||Number(price)<0){
- alert("Enter valid details.");
- return;
- }
- p.name=name.trim();
- p.price=Number(price);
- p.detail=detail;
- save();
+function closeLogin(){document.getElementById("login").style.display="none"}
+
+function login(e){
+e.preventDefault();
+if(document.getElementById("password").value===DEMO_PASSWORD){
+closeLogin();
+document.getElementById("admin").style.display="block";
+fillAdmin();
+}else{
+document.getElementById("loginError").textContent="Incorrect password!";
+}
 }
 
-function deleteProduct(id){
- if(confirm("Delete this product?")){
- products=products.filter(p=>p.id!==id);
- save();
- }
+function closeAdmin(){document.getElementById("admin").style.display="none"}
+
+function fillAdmin(){
+document.getElementById("editBrand").value=settings.brand;
+document.getElementById("editTitle").value=settings.title;
+document.getElementById("editDesc").value=settings.desc;
+document.getElementById("editAboutTitle").value=settings.aboutTitle;
+document.getElementById("editAboutDesc").value=settings.aboutDesc;
+document.getElementById("editPhone").value=settings.phone;
 }
 
-const details=JSON.parse(localStorage.getItem("details")||"null");
-if(details){
- document.getElementById("siteTitle").textContent=details.title;
- document.getElementById("siteDesc").textContent=details.desc;
- document.getElementById("heroText").textContent=details.hero;
- document.getElementById("titleInput").value=details.title;
- document.getElementById("descInput").value=details.desc;
- document.getElementById("heroInput").value=details.hero;
+function saveSettings(){
+settings={
+brand:document.getElementById("editBrand").value.trim(),
+title:document.getElementById("editTitle").value.trim(),
+desc:document.getElementById("editDesc").value,
+aboutTitle:document.getElementById("editAboutTitle").value,
+aboutDesc:document.getElementById("editAboutDesc").value,
+phone:document.getElementById("editPhone").value.replace(/\D/g,"")
+};
+persist();applySettings();showToast("Homepage updated!");
 }
 
+function readImage(file){
+return new Promise((resolve,reject)=>{
+if(!file){resolve("");return}
+if(!file.type.startsWith("image/")||file.size>1024*1024){
+reject(new Error("Choose an image under 1 MB."));return;
+}
+const r=new FileReader();
+r.onload=()=>resolve(r.result);
+r.onerror=reject;
+r.readAsDataURL(file);
+});
+}
+
+async function addService(){
+const name=document.getElementById("newName").value.trim();
+const price=document.getElementById("newPrice").value;
+const desc=document.getElementById("newDesc").value.trim();
+const file=document.getElementById("newImage").files[0];
+if(!name||price===""||!file){alert("Fill name, price and select an image.");return}
+if(!Number.isFinite(Number(price))||Number(price)<0){alert("Enter a valid price.");return}
+try{
+const image=await readImage(file);
+services.push({id:Date.now(),name,price:Number(price),desc,image});
+persist();render();
+["newName","newPrice","newDesc","newImage"].forEach(id=>document.getElementById(id).value="");
+showToast("Service added!");
+}catch(e){alert(e.message)}
+}
+
+async function editService(id){
+const s=services.find(x=>x.id===id);
+const name=prompt("Service name:",s.name);
+if(name===null)return;
+const price=prompt("Price per sq.ft.:",s.price);
+if(price===null)return;
+const desc=prompt("Description:",s.desc);
+if(desc===null)return;
+if(!name.trim()||price.trim()===""||!Number.isFinite(Number(price))||Number(price)<0){alert("Invalid details.");return}
+s.name=name.trim();s.price=Number(price);s.desc=desc;
+if(confirm("Do you want to replace the service image?")){
+const fileInput=document.createElement("input");
+fileInput.type="file";fileInput.accept="image/*";
+fileInput.onchange=async()=>{
+try{if(fileInput.files[0]){s.image=await readImage(fileInput.files[0]);persist();render();showToast("Image updated!")}}
+catch(e){alert(e.message)}
+};
+fileInput.click();
+}
+persist();render();showToast("Service updated!");
+}
+
+function deleteService(id){
+if(confirm("Delete this service?")){
+services=services.filter(s=>s.id!==id);
+persist();render();showToast("Service deleted!");
+}
+}
+
+function resetAll(){
+if(confirm("Reset all demo data?")){
+localStorage.removeItem("ub_services");
+localStorage.removeItem("ub_settings");
+location.reload();
+}
+}
+
+applySettings();
 render();
 </script>
 </body>
