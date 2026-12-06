@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business Website</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#172554;color:white;padding:22px;text-align:center}
+nav{background:#1e3a8a;padding:12px;text-align:center}
+nav button{background:white;color:#1e3a8a;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.hero{text-align:center;background:white;padding:35px 15px;border-radius:12px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.card img{width:100%;height:170px;object-fit:cover}
+.card div{padding:15px}
+.price{color:#15803d;font-size:21px;font-weight:bold}
+#admin{display:none;background:white;padding:22px;border-radius:12px;margin-top:25px}
+input,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc;border-radius:6px}
+button{cursor:pointer}
+.action{background:#1d4ed8;color:white;border:0;padding:10px 15px;border-radius:6px;margin:4px}
+.delete{background:#dc2626}
+hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+footer{text-align:center;padding:25px;background:#172554;color:white;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="siteTitle">My Business</h1>
+<p id="siteDesc">Welcome to our website</p>
+</header>
+
+<nav>
+<button onclick="toggleAdmin()">⚙ Admin Panel</button>
+</nav>
+
+<div class="container">
+
+<section class="hero">
+<h2>Welcome to Our Website</h2>
+<p id="heroText">Explore our latest products and services.</p>
+</section>
+
+<div id="products" class="products"></div>
+
+<section id="admin">
+<h2>⚙ Website Admin Dashboard</h2>
+<p>Edit your website without changing the code.</p>
+
+<h3>Website Details</h3>
+<label>Website Name</label>
+<input id="titleInput" placeholder="Website name">
+
+<label>Website Description</label>
+<textarea id="descInput"></textarea>
+
+<label>Homepage Text</label>
+<input id="heroInput">
+
+<button class="action" onclick="saveDetails()">Save Website Details</button>
+
+<hr>
+
+<h3>Add New Product / Service</h3>
+<label>Product Name</label>
+<input id="nameInput" placeholder="Enter name">
+
+<label>Price (₹)</label>
+<input id="priceInput" type="number" placeholder="Enter price">
+
+<label>Description</label>
+<textarea id="detailInput" placeholder="Enter description"></textarea>
+
+<label>Product Image</label>
+<input id="imageInput" type="file" accept="image/*">
+
+<button class="action" onclick="addProduct()">+ Add Product</button>
+
+<hr>
+
+<h3>Manage Existing Products</h3>
+<div id="manageProducts"></div>
+
+</section>
+</div>
+
+<footer>© 2026 My Business | All Rights Reserved</footer>
+
+<script>
+const defaultProducts = [
+ {id:1,name:"Website Design",price:999,detail:"Professional website design service.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"},
+ {id:2,name:"3D Home Design",price:1499,detail:"Creative home design and visualization.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"}
+];
+
+let products = JSON.parse(localStorage.getItem("products")) || defaultProducts;
+
+function save(){
+ localStorage.setItem("products",JSON.stringify(products));
+ render();
+}
+
+function render(){
+ document.getElementById("products").innerHTML=products.map(p=>`
+ <div class="card">
+ <img src="${p.image}" alt="${p.name}">
+ <div>
+ <h3>${escapeHTML(p.name)}</h3>
+ <p>${escapeHTML(p.detail)}</p>
+ <p class="price">₹${p.price}</p>
+ </div>
+ </div>`).join("");
+
+ document.getElementById("manageProducts").innerHTML=products.map(p=>`
+ <div style="padding:12px;border:1px solid #ddd;margin:10px 0;border-radius:8px">
+ <b>${escapeHTML(p.name)}</b> — ₹${p.price}
+ <button class="action" onclick="editProduct(${p.id})">Edit</button>
+ <button class="action delete" onclick="deleteProduct(${p.id})">Delete</button>
+ </div>`).join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function toggleAdmin(){
+ const a=document.getElementById("admin");
+ a.style.display=a.style.display==="block"?"none":"block";
+}
+
+function saveDetails(){
+ document.getElementById("siteTitle").textContent=document.getElementById("titleInput").value;
+ document.getElementById("siteDesc").textContent=document.getElementById("descInput").value;
+ document.getElementById("heroText").textContent=document.getElementById("heroInput").value;
+
+ localStorage.setItem("details",JSON.stringify({
+ title:document.getElementById("titleInput").value,
+ desc:document.getElementById("descInput").value,
+ hero:document.getElementById("heroInput").value
+ }));
+ alert("Website details saved!");
+}
+
+async function addProduct(){
+ const name=document.getElementById("nameInput").value.trim();
+ const price=document.getElementById("priceInput").value;
+ const detail=document.getElementById("detailInput").value.trim();
+ const file=document.getElementById("imageInput").files[0];
+
+ if(!name||price===""||!file){
+ alert("Name, price and image are required!");
+ return;
+ }
+
+ if(!file.type.startsWith("image/")){
+ alert("Please select an image file!");
+ return;
+ }
+
+ if(file.size>1024*1024){
+ alert("Please select an image under 1 MB for this demo.");
+ return;
+ }
+
+ const image=await new Promise((resolve,reject)=>{
+ const reader=new FileReader();
+ reader.onload=()=>resolve(reader.result);
+ reader.onerror=reject;
+ reader.readAsDataURL(file);
+ });
+
+ products.push({
+ id:Date.now(),name,price:Number(price),detail,image
+ });
+
+ save();
+ document.getElementById("nameInput").value="";
+ document.getElementById("priceInput").value="";
+ document.getElementById("detailInput").value="";
+ document.getElementById("imageInput").value="";
+ alert("Product added successfully!");
+}
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ const name=prompt("Product name:",p.name);
+ if(name===null)return;
+ const price=prompt("Price:",p.price);
+ if(price===null)return;
+ const detail=prompt("Description:",p.detail);
+ if(detail===null)return;
+ if(!name.trim()||price.trim()===""||!Number.isFinite(Number(price))||Number(price)<0){
+ alert("Enter valid details.");
+ return;
+ }
+ p.name=name.trim();
+ p.price=Number(price);
+ p.detail=detail;
+ save();
+}
+
+function deleteProduct(id){
+ if(confirm("Delete this product?")){
+ products=products.filter(p=>p.id!==id);
+ save();
+ }
+}
+
+const details=JSON.parse(localStorage.getItem("details")||"null");
+if(details){
+ document.getElementById("siteTitle").textContent=details.title;
+ document.getElementById("siteDesc").textContent=details.desc;
+ document.getElementById("heroText").textContent=details.hero;
+ document.getElementById("titleInput").value=details.title;
+ document.getElementById("descInput").value=details.desc;
+ document.getElementById("heroInput").value=details.hero;
+}
+
+render();
+</script>
+</body>
+</html>
